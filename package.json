@@ -1,6 +1,6 @@
 {
   "name": "opencode-projet-launcher",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Open the current OpenCode session directory (project or worktree) in VS Code, Xcode, Android Studio, Finder or iTerm2 — from the Desktop app or the TUI.",
   "type": "module",
   "license": "Apache-2.0",
