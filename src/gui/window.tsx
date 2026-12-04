@@ -35,17 +35,28 @@ export const setup: Plugin.Setup<typeof definition> = (ctx) => {
 
   const openIn = async (directory: string, app: LauncherApp): Promise<void> => {
     const opening = ctx.toast.show({ variant: "loading", title: ctx.t("toast.opening", { name: app.name }) })
-    const result = await launch.launch({ appId: app.id, directory })
-    opening.dismiss()
-    if (result.ok) {
-      ctx.stores.last.set({ appId: app.id })
-      ctx.toast.show({ variant: "success", title: ctx.t("toast.opened", { name: app.name }) })
-    } else {
+    try {
+      const result = await launch.launch({ appId: app.id, directory })
+      if (result.ok) {
+        ctx.stores.last.set({ appId: app.id })
+        ctx.toast.show({ variant: "success", title: ctx.t("toast.opened", { name: app.name }) })
+      } else {
+        ctx.toast.show({
+          variant: "error",
+          title: ctx.t("toast.failed", { name: app.name }),
+          description: result.message,
+        })
+      }
+    } catch (error) {
+      // Ipc failure (main crash, broken channel): surface it instead of
+      // leaving the loading toast and an unhandled rejection behind.
       ctx.toast.show({
         variant: "error",
         title: ctx.t("toast.failed", { name: app.name }),
-        description: result.message,
+        description: String(error),
       })
+    } finally {
+      opening.dismiss()
     }
   }
 

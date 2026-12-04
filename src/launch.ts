@@ -39,14 +39,19 @@ export function launchDirectory(app: LauncherApp, directory: string): Promise<La
     let command: string
     let args: string[]
     if (app.command) {
+      // Guard: an empty template would make zsh execute the directory path.
+      if (!app.command.trim()) {
+        return { ok: false, message: `Custom app "${app.name}" has an empty command` }
+      }
       command = "/bin/zsh"
       args = ["-c", customCommandLine(app, directory)]
     } else if (app.bundleName) {
       command = "open"
-      args = ["-a", app.bundleName, directory]
+      // "--" so a directory named like a flag ("-R"…) is never parsed as one.
+      args = ["-a", app.bundleName, "--", directory]
     } else {
       command = "open"
-      args = [directory]
+      args = ["--", directory]
     }
 
     let stderr = ""
@@ -77,9 +82,11 @@ export function launchDirectory(app: LauncherApp, directory: string): Promise<La
         return
       }
       const detail = stderr.trim().split("\n")[0] ?? ""
+      const reason =
+        code === null ? `${command} was terminated` : `${command} exited with code ${code}`
       finish({
         ok: false,
-        message: detail || `${command} exited with code ${code}`,
+        message: detail || reason,
       })
     })
   })

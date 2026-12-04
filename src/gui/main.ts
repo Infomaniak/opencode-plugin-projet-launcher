@@ -1,5 +1,5 @@
 import type { Plugin } from "@opencode/plugin/gui"
-import { existsSync } from "node:fs"
+import { existsSync, statSync } from "node:fs"
 import { homedir } from "node:os"
 import { isAppInstalled, resolveApps } from "../apps"
 import { checkInstalled, launchDirectory, listAppNames } from "../launch"
@@ -25,6 +25,14 @@ export const main: Plugin.MainSetup = (ctx) => {
     async launch({ appId, directory }) {
       const app = apps.find((candidate) => candidate.id === appId)
       if (!app) return { ok: false, message: `Unknown app: ${appId}` }
+      // The Ipc contract is "open a directory": refuse anything else.
+      let directoryOk = false
+      try {
+        directoryOk = statSync(directory).isDirectory()
+      } catch {
+        // fall through to the error below
+      }
+      if (!directoryOk) return { ok: false, message: `Not a directory: ${directory}` }
       const missing = checkInstalled(app, homedir())
       if (missing) return missing
       return launchDirectory(app, directory)
