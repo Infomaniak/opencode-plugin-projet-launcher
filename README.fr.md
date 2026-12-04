@@ -111,6 +111,13 @@ Configure le plugin dans l'entrée `plugins` de `opencode.json(c)` :
 
 ## Dépannage
 
+- `opencode plugin add …` affiche une aide commençant par
+  `opencode plugin <module>` ? C'est le CLI **OpenCode V1**, généralement
+  installé via npm (`npm i -g opencode-ai` distribue la branche 1.x). Ce plugin
+  exige **OpenCode 2.4+** : désinstalle le package npm (`npm uninstall -g
+  opencode-ai`), installe le V2 avec
+  `curl -fsSL https://opencode.ai/install | bash`, puis vérifie que
+  `opencode --version` affiche bien un 2.x avant de réessayer.
 - L'API GUI des plugins est encore **expérimentale** en amont. Si une nouvelle
   version d'OpenCode casse l'UI Desktop, regarde si ce dépôt a une mise à jour,
   puis recharge via *Settings > Extensions > Plugins > Reload*.
