@@ -29,6 +29,7 @@ export const BUILTIN_APPS: readonly LauncherApp[] = [
     icon: "android-studio",
   },
   { id: "iterm2", name: "iTerm2", bundleName: "iTerm", icon: "iterm2" },
+  { id: "warp", name: "Warp", bundleName: "Warp", icon: "warp" },
   // Finder has no bundleName: it opens with plain `open <dir>` and is always
   // considered installed.
   { id: "finder", name: "Finder", icon: "finder" },

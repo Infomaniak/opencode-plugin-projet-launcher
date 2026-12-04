@@ -5,6 +5,7 @@ import vscode from "./icons/vscode.svg?raw"
 import xcode from "./icons/xcode.svg?raw"
 import androidStudio from "./icons/android-studio.svg?raw"
 import iterm2 from "./icons/iterm2.svg?raw"
+import warp from "./icons/warp.svg?raw"
 import finder from "./icons/finder.svg?raw"
 
 /**
@@ -22,6 +23,7 @@ export const definition = Plugin.define({
     xcode,
     "android-studio": androidStudio,
     iterm2,
+    warp,
     finder,
   },
   i18n: {

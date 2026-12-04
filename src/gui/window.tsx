@@ -144,7 +144,7 @@ export const setup: Plugin.Setup<typeof definition> = (ctx) => {
     group: ctx.t("command.group"),
     section: "session",
     bind: "mod+shift+o",
-    keywords: "open editor ide vscode xcode android studio finder iterm launcher worktree",
+    keywords: "open editor ide vscode xcode android studio finder iterm warp launcher worktree",
     enabled: !!ctx.sessions.current(),
     run: () => openPicker(),
   }))

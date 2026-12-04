@@ -7,7 +7,7 @@ ouvrir le dossier de la session courante — ton projet **ou un worktree
 OpenCode** — dans une app macOS native, depuis l'**app Desktop** ou le **TUI**.
 
 - 🖱️ **Bouton dans l'en-tête de session** — un menu présent dans chaque
-  session : VS Code, Xcode, Android Studio, Finder, iTerm2 (les apps non
+  session : VS Code, Xcode, Android Studio, Finder, iTerm2, Warp (les apps non
   installées sont grisées). Chaque entrée porte l'icône de l'app, tout comme le
   sous-menu du menu projet, le sélecteur et la pill de titlebar.
 - 📁 **Menu projet** — un sous-menu « Ouvrir dans… » dans le menu du
@@ -33,12 +33,12 @@ session, worktrees compris.
 Depuis le dépôt GitHub (pas besoin de compte npm) :
 
 ```sh
-opencode plugin add github:Infomaniak/opencode-projet-launcher#main
+opencode plugin add github:Infomaniak/opencode-plugin-projet-launcher#main
 ```
 
 `#main` suit la branche main : le plugin se met à jour tout seul. Pour figer la
 version, retire `#main` et mets à jour manuellement avec `opencode plugin
-update github:Infomaniak/opencode-projet-launcher`.
+update github:Infomaniak/opencode-plugin-projet-launcher`.
 
 L'app Desktop lit ses plugins dans le `opencode.json(c)` global — vérifie que
 le plugin y figure :
@@ -46,7 +46,7 @@ le plugin y figure :
 ```jsonc
 // ~/.config/opencode/opencode.jsonc
 {
-  "plugins": ["github:Infomaniak/opencode-projet-launcher#main"]
+  "plugins": ["github:Infomaniak/opencode-plugin-projet-launcher#main"]
 }
 ```
 
@@ -62,7 +62,7 @@ Configure le plugin dans l'entrée `plugins` de `opencode.json(c)` :
 {
   "plugins": [
     {
-      "package": "github:Infomaniak/opencode-projet-launcher#main",
+      "package": "github:Infomaniak/opencode-plugin-projet-launcher#main",
       "options": {
         "apps": ["vscode", "android-studio", "finder"],
         "customApps": [
@@ -81,7 +81,7 @@ Configure le plugin dans l'entrée `plugins` de `opencode.json(c)` :
 
 | Option | Type | Description |
 |---|---|---|
-| `apps` | `string[]` | Sous-ensemble et ordre des apps intégrées : `vscode`, `xcode`, `android-studio`, `finder`, `iterm2`. Par défaut : toutes. |
+| `apps` | `string[]` | Sous-ensemble et ordre des apps intégrées : `vscode`, `xcode`, `android-studio`, `finder`, `iterm2`, `warp`. Par défaut : toutes. |
 | `customApps` | `{ id, name, command }[]` | Apps supplémentaires lancées via une commande shell arbitraire. Si la commande contient `{dir}`, le placeholder est remplacé par le dossier (quoté) ; sinon le dossier est ajouté en dernier argument. |
 | `defaultApp` | `string` | App utilisée par la pill de titlebar avant toute ouverture (défaut : `vscode`). |
 
@@ -106,8 +106,8 @@ Configure le plugin dans l'entrée `plugins` de `opencode.json(c)` :
 - Commandes palette : « Open directory in VS Code », « Open directory in
   Xcode », …
 - Commandes slash : `/open-in`, `/open-in-vscode`, `/open-in-xcode`,
-  `/open-in-android-studio`, `/open-in-finder`, `/open-in-iterm2`
-  (alias : `/ouvrir-dans`).
+  `/open-in-android-studio`, `/open-in-finder`, `/open-in-iterm2`,
+  `/open-in-warp` (alias : `/ouvrir-dans`).
 
 ## Dépannage
 
