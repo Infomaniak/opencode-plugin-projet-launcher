@@ -1,10 +1,10 @@
 import type { Plugin } from "@opencode/plugin/gui"
 import { existsSync, statSync } from "node:fs"
 import { homedir } from "node:os"
-import { isAppInstalled, resolveApps } from "../apps"
-import { checkInstalled, launchDirectory, listAppNames } from "../launch"
-import type { LauncherOptions } from "../options"
-import { LauncherIpc } from "./contract"
+import { isAppInstalled, resolveApps } from "../apps.ts"
+import { checkInstalled, launchDirectory, listAppNames } from "../launch.ts"
+import type { LauncherOptions } from "../options.ts"
+import { LauncherIpc } from "./contract.ts"
 
 /**
  * Electron main process: spawns `open -a <app> <dir>` (or the custom shell

@@ -1,9 +1,9 @@
 import { Plugin } from "@opencode/plugin/tui"
 import { existsSync } from "node:fs"
 import { homedir } from "node:os"
-import { isAppInstalled, resolveApp, resolveApps, type LauncherApp } from "./apps"
-import { checkInstalled, launchDirectory } from "./launch"
-import type { LauncherOptions } from "./options"
+import { isAppInstalled, resolveApp, resolveApps, type LauncherApp } from "./apps.ts"
+import { checkInstalled, launchDirectory } from "./launch.ts"
+import type { LauncherOptions } from "./options.ts"
 
 const NO_DIRECTORY = "No directory for this session"
 

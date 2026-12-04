@@ -1,9 +1,9 @@
 import { For, createSignal } from "solid-js"
 import { Command, Slot, TitlebarItem, type IconName, type Plugin } from "@opencode/plugin/gui"
-import { resolveApp, resolveApps, type LauncherApp } from "../apps"
-import type { LauncherOptions } from "../options"
-import { LauncherIpc } from "./contract"
-import type { definition } from "./definition"
+import { resolveApp, resolveApps, type LauncherApp } from "../apps.ts"
+import type { LauncherOptions } from "../options.ts"
+import { LauncherIpc } from "./contract.ts"
+import type { definition } from "./definition.ts"
 
 /**
  * Window setup: contributes the session-header menu button, the project-menu

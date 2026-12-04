@@ -1,7 +1,7 @@
 import { Plugin } from "@opencode/plugin/gui"
-import { definition } from "./gui/definition"
-import { main } from "./gui/main"
-import { setup } from "./gui/window"
+import { definition } from "./gui/definition.ts"
+import { main } from "./gui/main.ts"
+import { setup } from "./gui/window.tsx"
 
 /**
  * ./gui-experimental entry: evaluated in both processes. Windows run `setup`,
