@@ -5,6 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.7] - 2026-12-04
+
+### Fixed
+
+- A custom app whose `command` is empty or whitespace-only now fails with a
+  clear message. Previously the launch promise never settled: the TUI showed
+  nothing at all and the Desktop left a stuck loading toast.
+- Unknown ids in the `apps` option are trimmed and reported with a console
+  warning instead of being dropped silently (a typo made an app vanish from
+  every menu).
+
+### Added
+
+- Unit tests for shell quoting, custom command lines, installed-app
+  detection, app resolution and the empty-command guard (`npm test`, run on
+  Node's native TypeScript runner — no new dependencies).
+- A GitHub Actions check that fails when the committed `dist/` bundle does
+  not match `src/` (a stale bundle shipped twice before).
+- The README documents that a custom command still running after 10 seconds
+  counts as opened.
+
+### Changed
+
+- Warp is now listed in the package description.
+
 ## [0.1.6] - 2026-12-04
 
 ### Fixed
@@ -90,6 +115,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - English and French copy; worktree-aware (uses the current session's
   directory).
 
+[0.1.7]: https://github.com/Infomaniak/opencode-plugin-projet-launcher/releases/tag/v0.1.7
 [0.1.6]: https://github.com/Infomaniak/opencode-plugin-projet-launcher/releases/tag/v0.1.6
 [0.1.5]: https://github.com/Infomaniak/opencode-plugin-projet-launcher/releases/tag/v0.1.5
 [0.1.4]: https://github.com/Infomaniak/opencode-plugin-projet-launcher/releases/tag/v0.1.4
