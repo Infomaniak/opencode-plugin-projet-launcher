@@ -31,12 +31,12 @@ worktrees.
 From the GitHub repository (no npm account needed):
 
 ```sh
-opencode plugin add github:baillyjamy/opencode-projet-launcher#main
+opencode plugin add github:Infomaniak/opencode-projet-launcher#main
 ```
 
 `#main` follows the main branch, so the plugin updates itself. Prefer a fixed
 version? Drop `#main` and update manually with `opencode plugin update
-github:baillyjamy/opencode-projet-launcher`.
+github:Infomaniak/opencode-projet-launcher`.
 
 The Desktop app reads its plugins from your global `opencode.json(c)`, so make
 sure the plugin is listed there:
@@ -44,7 +44,7 @@ sure the plugin is listed there:
 ```jsonc
 // ~/.config/opencode/opencode.jsonc
 {
-  "plugins": ["github:baillyjamy/opencode-projet-launcher#main"]
+  "plugins": ["github:Infomaniak/opencode-projet-launcher#main"]
 }
 ```
 
@@ -60,7 +60,7 @@ Configure the plugin in the `plugins` entry of `opencode.json(c)`:
 {
   "plugins": [
     {
-      "package": "github:baillyjamy/opencode-projet-launcher#main",
+      "package": "github:Infomaniak/opencode-projet-launcher#main",
       "options": {
         "apps": ["vscode", "android-studio", "finder"],
         "customApps": [
@@ -166,7 +166,7 @@ gh release create v<version> --title "v<version>" --generate-notes
 
 ## License
 
-[MIT](LICENSE)
+[Apache-2.0](LICENSE)
 
 App names and logos are trademarks of their respective owners; the bundled
 icons are used solely to identify the apps this plugin opens.

@@ -3,11 +3,11 @@
   "version": "0.1.1",
   "description": "Open the current OpenCode session directory (project or worktree) in VS Code, Xcode, Android Studio, Finder or iTerm2 — from the Desktop app or the TUI.",
   "type": "module",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "author": "Jamy Bailly",
   "repository": {
     "type": "git",
-    "url": "https://github.com/baillyjamy/opencode-projet-launcher"
+    "url": "https://github.com/Infomaniak/opencode-projet-launcher"
   },
   "keywords": [
     "opencode",
