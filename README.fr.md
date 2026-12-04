@@ -8,7 +8,8 @@ OpenCode** — dans une app macOS native, depuis l'**app Desktop** ou le **TUI**
 
 - 🖱️ **Bouton dans l'en-tête de session** — un menu présent dans chaque
   session : VS Code, Xcode, Android Studio, Finder, iTerm2 (les apps non
-  installées sont grisées).
+  installées sont grisées). Chaque entrée porte l'icône de l'app, tout comme le
+  sous-menu du menu projet, le sélecteur et la pill de titlebar.
 - 📁 **Menu projet** — un sous-menu « Ouvrir dans… » dans le menu du
   projet/dossier.
 - ⌨️ **Palette de commandes** — commandes « Ouvrir le dossier dans … » avec un
@@ -154,3 +155,7 @@ gh release create v<version> --title "v<version>" --generate-notes
 ## Licence
 
 [MIT](LICENSE)
+
+Les noms et logos des apps sont des marques de leurs propriétaires respectifs ;
+les icônes embarquées servent uniquement à identifier les apps que ce plugin
+ouvre.

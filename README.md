@@ -8,6 +8,8 @@ native macOS app, from the **Desktop app** or the **TUI**.
 
 - 🖱️ **Header button** — a menu in every session header: VS Code, Xcode,
   Android Studio, Finder, iTerm2 (apps that are not installed are grayed out).
+  Each entry carries the app's brand icon, as do the project-menu submenu, the
+  picker and the titlebar pill.
 - 📁 **Project menu** — an "Open in…" submenu in the project/location menu.
 - ⌨️ **Command palette** — "Open directory in …" commands with a default
   `⌘⇧O` picker, shortcuts editable in *Settings > Shortcuts*.
@@ -165,3 +167,6 @@ gh release create v<version> --title "v<version>" --generate-notes
 ## License
 
 [MIT](LICENSE)
+
+App names and logos are trademarks of their respective owners; the bundled
+icons are used solely to identify the apps this plugin opens.

@@ -1,5 +1,5 @@
 import { For, createSignal } from "solid-js"
-import { Command, Slot, TitlebarItem, type Plugin } from "@opencode/plugin/gui"
+import { Command, Slot, TitlebarItem, type IconName, type Plugin } from "@opencode/plugin/gui"
 import { resolveApp, resolveApps, type LauncherApp } from "../apps"
 import type { LauncherOptions } from "../options"
 import { LauncherIpc } from "./contract"
@@ -24,6 +24,13 @@ export const setup: Plugin.Setup<typeof definition> = (ctx) => {
     const ids = installedIds()
     // Unknown yet (Ipc not answered): assume installed rather than graying everything.
     return ids === undefined || ids.includes(app.id)
+  }
+
+  /** Icon for an app: a declared brand icon for built-ins, none for custom apps. */
+  const iconOf = (app: LauncherApp): IconName | undefined => {
+    if (!app.icon) return undefined
+    const icons: Record<string, IconName> = ctx.icons
+    return icons[app.icon]
   }
 
   const openIn = async (directory: string, app: LauncherApp): Promise<void> => {
@@ -63,6 +70,7 @@ export const setup: Plugin.Setup<typeof definition> = (ctx) => {
         placement="bottom-start"
         items={apps.map((app) => ({
           label: app.name,
+          icon: iconOf(app),
           disabled: !isInstalled(app),
           onSelect: () => void openIn(input.session.directory, app),
         }))}
@@ -80,6 +88,7 @@ export const setup: Plugin.Setup<typeof definition> = (ctx) => {
           {(app) => (
             <ctx.ui.MenuItem
               label={app.name}
+              icon={iconOf(app)}
               disabled={!isInstalled(app)}
               onSelect={() => void openIn(input.session.directory, app)}
             />
@@ -96,7 +105,7 @@ export const setup: Plugin.Setup<typeof definition> = (ctx) => {
       id: "launch-last",
       label: app?.name ?? ctx.t("menu.openIn"),
       title: app ? ctx.t("titlebar.title", { name: app.name }) : ctx.t("menu.openIn"),
-      icon: ctx.icons.launcher,
+      icon: (app && iconOf(app)) || ctx.icons.launcher,
       run: () => {
         if (app) openApp(app)
       },
@@ -111,6 +120,7 @@ export const setup: Plugin.Setup<typeof definition> = (ctx) => {
             {(app) => (
               <ctx.ui.Button
                 variant="ghost"
+                icon={iconOf(app)}
                 disabled={!isInstalled(app)}
                 onClick={() => {
                   dialog.close()

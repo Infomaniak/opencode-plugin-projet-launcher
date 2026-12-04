@@ -12,16 +12,26 @@ export interface LauncherApp {
   readonly bundleName?: string
   /** Arbitrary shell command (custom apps), with an optional `{dir}` placeholder. */
   readonly command?: string
+  /**
+   * Name of a GUI icon declared by the plugin (see `src/gui/definition.ts`).
+   * Undefined for custom apps: they have no known brand mark.
+   */
+  readonly icon?: string
 }
 
 export const BUILTIN_APPS: readonly LauncherApp[] = [
-  { id: "vscode", name: "VS Code", bundleName: "Visual Studio Code" },
-  { id: "xcode", name: "Xcode", bundleName: "Xcode" },
-  { id: "android-studio", name: "Android Studio", bundleName: "Android Studio" },
-  { id: "iterm2", name: "iTerm2", bundleName: "iTerm" },
+  { id: "vscode", name: "VS Code", bundleName: "Visual Studio Code", icon: "vscode" },
+  { id: "xcode", name: "Xcode", bundleName: "Xcode", icon: "xcode" },
+  {
+    id: "android-studio",
+    name: "Android Studio",
+    bundleName: "Android Studio",
+    icon: "android-studio",
+  },
+  { id: "iterm2", name: "iTerm2", bundleName: "iTerm", icon: "iterm2" },
   // Finder has no bundleName: it opens with plain `open <dir>` and is always
   // considered installed.
-  { id: "finder", name: "Finder" },
+  { id: "finder", name: "Finder", icon: "finder" },
 ]
 
 export const DEFAULT_APP_ID = "vscode"

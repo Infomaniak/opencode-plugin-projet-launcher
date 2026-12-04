@@ -1,17 +1,29 @@
 import { Schema } from "effect"
 import { Plugin, Store } from "@opencode/plugin/gui"
 import launcher from "./icons/launcher.svg?raw"
+import vscode from "./icons/vscode.svg?raw"
+import xcode from "./icons/xcode.svg?raw"
+import androidStudio from "./icons/android-studio.svg?raw"
+import iterm2 from "./icons/iterm2.svg?raw"
+import finder from "./icons/finder.svg?raw"
 
 /**
  * GUI declarations (no setups here): macOS only, one global store for the
- * last opened app, the plugin icon and the English/French copy.
+ * last opened app, the plugin and app icons, and the English/French copy.
  */
 export const definition = Plugin.define({
   os: ["macos"],
   stores: {
     last: Store.global(Schema.Struct({ appId: Schema.String }), { appId: "vscode" }),
   },
-  icons: { launcher },
+  icons: {
+    launcher,
+    vscode,
+    xcode,
+    "android-studio": androidStudio,
+    iterm2,
+    finder,
+  },
   i18n: {
     en: {
       "plugin.title": "Project Launcher",
