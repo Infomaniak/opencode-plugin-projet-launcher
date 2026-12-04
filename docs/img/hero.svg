@@ -15,8 +15,10 @@
   <text x="90" y="256" font-size="13" fill="#8b949e" font-family="SF Mono,Menlo,monospace">$ opencode</text>
     <rect x="396" y="203" width="44" height="44" rx="10" fill="#58a6ff" fill-opacity="0.12" stroke="#58a6ff" stroke-opacity="0.8"/>
     <g transform="translate(404,211) scale(1.75)" stroke="#58a6ff" stroke-width="0.57">
-      <path d="M1.5 11V4.5A1.5 1.5 0 0 1 3 3h2.8l1.6 1.6H13A1.5 1.5 0 0 1 14.5 6v5A1.5 1.5 0 0 1 13 12.5H3A1.5 1.5 0 0 1 1.5 11Z" stroke-linejoin="round" fill="none"/>
-      <path d="M6.2 8.8 9.4 5.6m0 0H7.1m2.3 0v2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="2.5" y="2.5" width="4" height="4" rx="1.2" fill="none"/>
+      <rect x="9.5" y="2.5" width="4" height="4" rx="1.2" fill="none"/>
+      <rect x="2.5" y="9.5" width="4" height="4" rx="1.2" fill="none"/>
+      <path d="M9.5 13.5 13.5 9.5m0 0h-2.7m2.7 0v2.7" fill="none"/>
     </g>
   <text x="70" y="305" font-size="13" fill="#8b949e">OpenCode session — project or worktree</text>
     <path d="M 664 360 C 708 360, 690 195, 736 195" stroke="#58a6ff" stroke-opacity="0.4" stroke-width="2" fill="none"/>
@@ -28,8 +30,10 @@
 
     <circle cx="600" cy="360" r="60" fill="#58a6ff" fill-opacity="0.08" stroke="#58a6ff" stroke-opacity="0.35"/>
     <g transform="translate(560,320) scale(5)" stroke="#7cb3ff" stroke-width="0.24">
-      <path d="M1.5 11V4.5A1.5 1.5 0 0 1 3 3h2.8l1.6 1.6H13A1.5 1.5 0 0 1 14.5 6v5A1.5 1.5 0 0 1 13 12.5H3A1.5 1.5 0 0 1 1.5 11Z" stroke-linejoin="round" fill="none"/>
-      <path d="M6.2 8.8 9.4 5.6m0 0H7.1m2.3 0v2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="2.5" y="2.5" width="4" height="4" rx="1.2" fill="none"/>
+      <rect x="9.5" y="2.5" width="4" height="4" rx="1.2" fill="none"/>
+      <rect x="2.5" y="9.5" width="4" height="4" rx="1.2" fill="none"/>
+      <path d="M9.5 13.5 13.5 9.5m0 0h-2.7m2.7 0v2.7" fill="none"/>
     </g>
     <rect x="740" y="170" width="250" height="50" rx="12" fill="#161b22" stroke="#30363d"/>
     <g transform="translate(753,183) scale(1)">
