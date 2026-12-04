@@ -119,8 +119,10 @@ Configure le plugin dans l'entrée `plugins` de `opencode.json(c)` :
   features `server`, `tui` et `gui`. Les logs sont dans
   `~/.local/share/opencode/log/opencode.log`.
 - Une app reste grisée alors qu'elle est installée ? La détection regarde
-  `/Applications/<Nom>.app` et `~/Applications/<Nom>.app`. Pour les autres
-  emplacements, déclare-la en `customApp`.
+  `/Applications/<Nom>.app` et `~/Applications/<Nom>.app`, plus les copies
+  versionnées de Xcode (`Xcode-27.2.0.app`, `Xcode-beta.app`, comme celles
+  laissées par le gestionnaire Xcodes.app). Pour les autres emplacements,
+  déclare-la en `customApp`.
 
 ## Développement
 

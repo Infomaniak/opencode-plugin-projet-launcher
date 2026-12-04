@@ -2,7 +2,7 @@ import type { Plugin } from "@opencode/plugin/gui"
 import { existsSync } from "node:fs"
 import { homedir } from "node:os"
 import { isAppInstalled, resolveApps } from "../apps"
-import { checkInstalled, launchDirectory } from "../launch"
+import { checkInstalled, launchDirectory, listAppNames } from "../launch"
 import type { LauncherOptions } from "../options"
 import { LauncherIpc } from "./contract"
 
@@ -18,7 +18,7 @@ export const main: Plugin.MainSetup = (ctx) => {
     installed() {
       return {
         ids: apps
-          .filter((app) => isAppInstalled(app, existsSync, homedir()))
+          .filter((app) => isAppInstalled(app, existsSync, homedir(), listAppNames))
           .map((app) => app.id),
       }
     },

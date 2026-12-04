@@ -10,6 +10,12 @@ export interface LauncherApp {
   readonly name: string
   /** macOS app name for `open -a <bundleName>`. */
   readonly bundleName?: string
+  /**
+   * RegExp source matched against bundle directory names when the exact
+   * `<bundleName>.app` is absent — covers version-manager copies such as
+   * `Xcode-27.2.0.app` or `Xcode-beta.app`.
+   */
+  readonly bundlePattern?: string
   /** Arbitrary shell command (custom apps), with an optional `{dir}` placeholder. */
   readonly command?: string
   /**
@@ -21,7 +27,16 @@ export interface LauncherApp {
 
 export const BUILTIN_APPS: readonly LauncherApp[] = [
   { id: "vscode", name: "VS Code", bundleName: "Visual Studio Code", icon: "vscode" },
-  { id: "xcode", name: "Xcode", bundleName: "Xcode", icon: "xcode" },
+  {
+    id: "xcode",
+    name: "Xcode",
+    bundleName: "Xcode",
+    // Version managers (Xcodes.app…) keep "/Applications/Xcode-<version>.app"
+    // copies, and the plain Xcode.app symlink may dangle after an update.
+    // Anchored pattern so unrelated apps ("Xcodes.app") never match.
+    bundlePattern: "^Xcode([-. _].*)?\\.app$",
+    icon: "xcode",
+  },
   {
     id: "android-studio",
     name: "Android Studio",
@@ -70,9 +85,20 @@ export function isAppInstalled(
   app: LauncherApp,
   exists: (path: string) => boolean,
   home: string,
+  listAppNames?: (dir: string) => readonly string[] | undefined,
 ): boolean {
   if (!app.bundleName) return true
-  return [`/Applications/${app.bundleName}.app`, `${home}/Applications/${app.bundleName}.app`].some(exists)
+  const dirs = ["/Applications", `${home}/Applications`]
+  // Fast path: exact bundle name (existsSync follows symlinks, so a valid
+  // Xcode.app symlink to the active version matches here).
+  if (dirs.some((dir) => exists(`${dir}/${app.bundleName}.app`))) return true
+  // Fallback: versioned or suffixed copies of the same app, e.g. a
+  // /Applications/Xcode-27.2.0.app left by a version manager next to a
+  // dangling Xcode.app symlink. `bundlePattern` is anchored and must still
+  // look like "<bundleName>….app" so unrelated apps never match.
+  if (!app.bundlePattern || !listAppNames) return false
+  const pattern = new RegExp(app.bundlePattern)
+  return dirs.some((dir) => (listAppNames(dir) ?? []).some((name) => pattern.test(name)))
 }
 
 export function shellQuote(value: string): string {

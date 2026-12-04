@@ -3,7 +3,7 @@
  * Node built-ins available in both runtimes (Electron main, Bun).
  */
 import { spawn } from "node:child_process"
-import { existsSync } from "node:fs"
+import { existsSync, readdirSync } from "node:fs"
 import { homedir } from "node:os"
 import { customCommandLine, isAppInstalled, type LauncherApp } from "./apps"
 
@@ -14,9 +14,18 @@ export interface LaunchResult {
 
 const LAUNCH_TIMEOUT_MS = 10_000
 
+/** Directory entry names, or undefined when the directory is unreadable. */
+export function listAppNames(dir: string): readonly string[] | undefined {
+  try {
+    return readdirSync(dir)
+  } catch {
+    return undefined
+  }
+}
+
 /** Error result when the app bundle is not installed, otherwise undefined. */
 export function checkInstalled(app: LauncherApp, home = homedir()): LaunchResult | undefined {
-  if (isAppInstalled(app, existsSync, home)) return undefined
+  if (isAppInstalled(app, existsSync, home, listAppNames)) return undefined
   return { ok: false, message: `${app.name} is not installed on this Mac` }
 }
 

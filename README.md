@@ -114,8 +114,10 @@ Configure the plugin in the `plugins` entry of `opencode.json(c)`:
   `server`, `tui` and `gui` features. Server logs live in
   `~/.local/share/opencode/log/opencode.log`.
 - An app stays grayed out even though it is installed? Detection looks at
-  `/Applications/<Name>.app` and `~/Applications/<Name>.app`. For anything
-  else, declare it as a `customApp`.
+  `/Applications/<Name>.app` and `~/Applications/<Name>.app`, plus
+  version-suffixed copies for Xcode (`Xcode-27.2.0.app`, `Xcode-beta.app`, as
+  left by the Xcodes.app version manager). For anything else, declare it as a
+  `customApp`.
 
 ## Development
 
