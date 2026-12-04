@@ -22,6 +22,8 @@ OpenCode** — dans une app macOS native, depuis l'**app Desktop** ou le **TUI**
 macOS uniquement. Fonctionne sur n'importe quel dossier où OpenCode a une
 session, worktrees compris.
 
+![Illustration : le dossier de la session OpenCode ouvert dans VS Code, Xcode, Android Studio, iTerm2, Warp ou Finder](docs/img/hero.svg)
+
 ## Prérequis
 
 - [OpenCode](https://opencode.ai) **2.4+** (app Desktop pour la partie GUI,

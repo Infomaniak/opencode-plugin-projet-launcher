@@ -20,6 +20,8 @@ native macOS app, from the **Desktop app** or the **TUI**.
 macOS only. Works on any directory OpenCode has a session in, including
 worktrees.
 
+![Illustration: the OpenCode session directory opened in VS Code, Xcode, Android Studio, iTerm2, Warp or Finder](docs/img/hero.svg)
+
 ## Requirements
 
 - [OpenCode](https://opencode.ai) **2.4+** (Desktop app for the GUI part,
