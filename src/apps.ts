@@ -3,7 +3,7 @@
  * built-ins: it is also imported by the GUI window bundle, where Node is not
  * available. Only `launch.ts` (main process / TUI) touches the filesystem.
  */
-import type { CustomApp, LauncherOptions } from "./options"
+import type { CustomApp, LauncherOptions } from "./options.ts"
 
 export interface LauncherApp {
   readonly id: string
@@ -62,7 +62,12 @@ export function resolveApps(options: LauncherOptions | undefined): LauncherApp[]
   const requested = options?.apps
   if (!requested || requested.length === 0) return [...BUILTIN_APPS, ...custom]
   const builtins = requested
-    .map((id) => BUILTIN_APPS.find((app) => app.id === id))
+    .map((id) => {
+      const found = BUILTIN_APPS.find((app) => app.id === id.trim())
+      // A typo in options.apps would otherwise silently drop the app.
+      if (!found) console.warn(`[projet-launcher] ignoring unknown app id "${id}" in options.apps`)
+      return found
+    })
     .filter((app): app is LauncherApp => app !== undefined)
   return [...builtins, ...custom]
 }
