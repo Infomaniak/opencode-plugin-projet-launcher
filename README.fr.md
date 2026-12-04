@@ -128,10 +128,18 @@ Configure le plugin dans l'entrée `plugins` de `opencode.json(c)` :
 
 ```sh
 npm install
-npx vite build        # build le bundle GUI (dist/gui-experimental.cjs)
-npx vite build --watch
-npx tsc --noEmit      # typecheck
+npm run build:dist    # build le bundle GUI (dist/gui-experimental.cjs)
+npm run build:dist -- --watch
+npm run check         # typecheck
 ```
+
+Le script de build s'appelle volontairement `build:dist` et non `build` :
+certaines builds d'OpenCode déclenchent la préparation npm des dépendances git
+pour tout package déclarant un script `build`/`prepare`/`install`, et cette
+étape est cassée dans leurs binaires compilés
+([anomalyco/opencode#49704](https://github.com/anomalyco/opencode/issues/49704)).
+`dist/` est committé : l'installation n'a jamais besoin de builder quoi que ce
+soit.
 
 Pointe la config globale vers ton checkout pour développer sur ta machine :
 

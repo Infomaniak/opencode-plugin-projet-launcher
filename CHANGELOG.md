@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.4] - 2026-12-04
+
+### Fixed
+
+- `opencode plugin add github:Infomaniak/opencode-plugin-projet-launcher#main`
+  failed with `git dep preparation failed`: some OpenCode builds run npm's
+  git-dependency preparation for git-hosted packages that declare a `build`
+  script, and that step re-executes the compiled `opencode` binary with npm
+  flags ([anomalyco/opencode#49704](https://github.com/anomalyco/opencode/issues/49704)).
+  The build script is now named `build:dist` so no preparation is triggered;
+  `dist/` is committed, so installers never build anything.
+
 ## [0.1.3] - 2026-12-04
 
 ### Fixed
@@ -48,6 +60,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - English and French copy; worktree-aware (uses the current session's
   directory).
 
+[0.1.4]: https://github.com/Infomaniak/opencode-plugin-projet-launcher/releases/tag/v0.1.4
 [0.1.3]: https://github.com/Infomaniak/opencode-plugin-projet-launcher/releases/tag/v0.1.3
 [0.1.2]: https://github.com/Infomaniak/opencode-plugin-projet-launcher/releases/tag/v0.1.2
 [0.1.1]: https://github.com/Infomaniak/opencode-plugin-projet-launcher/releases/tag/v0.1.1
