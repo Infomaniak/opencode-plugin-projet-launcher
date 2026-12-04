@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.6] - 2026-12-04
+
+### Fixed
+
+- `open` invocations now pass `--` before the directory, so a directory whose
+  name starts with `-` (e.g. a worktree named `-R`) can no longer be parsed as
+  a flag.
+- Desktop: a failing IPC launch now shows an error toast instead of leaving a
+  stuck loading toast and an unhandled promise rejection.
+- Custom apps with an empty `command` now fail with a clear message instead of
+  making the shell try to execute the directory path.
+- The main process validates that the IPC target is an existing directory
+  before launching.
+- A child killed by a signal now reports "was terminated" instead of
+  "exited with code null".
+
+### Changed
+
+- Dependency on `@opencode/plugin` pinned to `^2.4.4` instead of `latest`.
+
 ## [0.1.5] - 2026-12-04
 
 ### Fixed
@@ -70,6 +90,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - English and French copy; worktree-aware (uses the current session's
   directory).
 
+[0.1.6]: https://github.com/Infomaniak/opencode-plugin-projet-launcher/releases/tag/v0.1.6
 [0.1.5]: https://github.com/Infomaniak/opencode-plugin-projet-launcher/releases/tag/v0.1.5
 [0.1.4]: https://github.com/Infomaniak/opencode-plugin-projet-launcher/releases/tag/v0.1.4
 [0.1.3]: https://github.com/Infomaniak/opencode-plugin-projet-launcher/releases/tag/v0.1.3
