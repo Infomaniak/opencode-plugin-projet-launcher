@@ -5,7 +5,7 @@
 import { spawn } from "node:child_process"
 import { existsSync, readdirSync } from "node:fs"
 import { homedir } from "node:os"
-import { customCommandLine, isAppInstalled, type LauncherApp } from "./apps"
+import { customCommandLine, isAppInstalled, type LauncherApp } from "./apps.ts"
 
 export interface LaunchResult {
   readonly ok: boolean
@@ -35,14 +35,16 @@ export function checkInstalled(app: LauncherApp, home = homedir()): LaunchResult
  * timeout) to surface "app not found" style errors.
  */
 export function launchDirectory(app: LauncherApp, directory: string): Promise<LaunchResult> {
+  // Guard before the Promise: a whitespace-only template would make zsh try to
+  // execute the directory path, and a return inside the executor would never
+  // settle the promise.
+  if (app.command && !app.command.trim()) {
+    return Promise.resolve({ ok: false, message: `Custom app "${app.name}" has an empty command` })
+  }
   return new Promise((resolve) => {
     let command: string
     let args: string[]
     if (app.command) {
-      // Guard: an empty template would make zsh execute the directory path.
-      if (!app.command.trim()) {
-        return { ok: false, message: `Custom app "${app.name}" has an empty command` }
-      }
       command = "/bin/zsh"
       args = ["-c", customCommandLine(app, directory)]
     } else if (app.bundleName) {
@@ -66,7 +68,9 @@ export function launchDirectory(app: LauncherApp, directory: string): Promise<La
     }
 
     const timer = setTimeout(() => {
-      // The process was started; treat "no exit within the timeout" as success.
+      // shortcut: "still running after 10s" counts as success — right for
+      // `open`, which forks and exits, but a custom command that fails later
+      // reports success and its stderr is lost.
       finish({ ok: true, message: app.name })
     }, LAUNCH_TIMEOUT_MS)
 
