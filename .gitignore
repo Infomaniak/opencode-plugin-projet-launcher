@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+
+# Note: dist/ is intentionally committed: the plugin is installed from this
+# GitHub repository and the GUI part must ship as a prebuilt CommonJS bundle
+# (dist/gui-experimental.cjs).

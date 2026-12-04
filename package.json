@@ -1,0 +1,44 @@
+{
+  "name": "opencode-projet-launcher",
+  "version": "0.1.0",
+  "description": "Open the current OpenCode session directory (project or worktree) in VS Code, Xcode, Android Studio, Finder or iTerm2 — from the Desktop app or the TUI.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Jamy Bailly",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/baillyjamy/opencode-projet-launcher"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "launcher",
+    "vscode",
+    "xcode",
+    "android-studio"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./tui": "./src/tui.ts",
+    "./gui-experimental": "./dist/gui-experimental.cjs"
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "effect": "^4.1.0",
+    "solid-js": "^1.9.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.0.0",
+    "vite-plugin-solid": "^2.11.0"
+  }
+}
