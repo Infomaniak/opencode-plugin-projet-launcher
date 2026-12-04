@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.3] - 2026-12-04
+
+### Fixed
+
+- Xcode no longer stays grayed out when the plain `/Applications/Xcode.app`
+  symlink dangles (e.g. after an Xcodes.app version update): version-suffixed
+  copies such as `Xcode-27.2.0.app` or `Xcode-beta.app` are now detected.
+
 ## [0.1.2] - 2026-12-04
 
 ### Added
@@ -40,6 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - English and French copy; worktree-aware (uses the current session's
   directory).
 
+[0.1.3]: https://github.com/Infomaniak/opencode-plugin-projet-launcher/releases/tag/v0.1.3
 [0.1.2]: https://github.com/Infomaniak/opencode-plugin-projet-launcher/releases/tag/v0.1.2
 [0.1.1]: https://github.com/Infomaniak/opencode-plugin-projet-launcher/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Infomaniak/opencode-plugin-projet-launcher/releases/tag/v0.1.0
