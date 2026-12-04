@@ -1,0 +1,156 @@
+# opencode-projet-launcher
+
+[English](README.md) · [Français](README.fr.md)
+
+Un plugin [OpenCode](https://opencode.ai) qui ajoute des actions rapides pour
+ouvrir le dossier de la session courante — ton projet **ou un worktree
+OpenCode** — dans une app macOS native, depuis l'**app Desktop** ou le **TUI**.
+
+- 🖱️ **Bouton dans l'en-tête de session** — un menu présent dans chaque
+  session : VS Code, Xcode, Android Studio, Finder, iTerm2 (les apps non
+  installées sont grisées).
+- 📁 **Menu projet** — un sous-menu « Ouvrir dans… » dans le menu du
+  projet/dossier.
+- ⌨️ **Palette de commandes** — commandes « Ouvrir le dossier dans … » avec un
+  sélecteur par défaut sur `⌘⇧O`, raccourcis modifiables dans *Settings >
+  Shortcuts*.
+- 💊 **Pill de titlebar** — relance la dernière app utilisée en un clic.
+- 🖥️ **TUI** — `leader+o` ouvre un sélecteur ; chaque app a aussi une commande
+  palette et une commande slash (`/open-in-vscode`, …).
+
+macOS uniquement. Fonctionne sur n'importe quel dossier où OpenCode a une
+session, worktrees compris.
+
+## Prérequis
+
+- [OpenCode](https://opencode.ai) **2.4+** (app Desktop pour la partie GUI,
+  terminal pour la partie TUI).
+- macOS (version récente). Seules les apps installées sont activées.
+
+## Installation
+
+Depuis le dépôt GitHub (pas besoin de compte npm) :
+
+```sh
+opencode plugin add github:baillyjamy/opencode-projet-launcher#main
+```
+
+`#main` suit la branche main : le plugin se met à jour tout seul. Pour figer la
+version, retire `#main` et mets à jour manuellement avec `opencode plugin
+update github:baillyjamy/opencode-projet-launcher`.
+
+L'app Desktop lit ses plugins dans le `opencode.json(c)` global — vérifie que
+le plugin y figure :
+
+```jsonc
+// ~/.config/opencode/opencode.jsonc
+{
+  "plugins": ["github:baillyjamy/opencode-projet-launcher#main"]
+}
+```
+
+Puis contrôle **Settings > Extensions > Plugins** dans l'app Desktop : le
+plugin doit être listé avec son interrupteur activé. Dans le TUI, `/reload`
+(ou un redémarrage) charge la partie TUI.
+
+## Options
+
+Configure le plugin dans l'entrée `plugins` de `opencode.json(c)` :
+
+```jsonc
+{
+  "plugins": [
+    {
+      "package": "github:baillyjamy/opencode-projet-launcher#main",
+      "options": {
+        "apps": ["vscode", "android-studio", "finder"],
+        "customApps": [
+          {
+            "id": "intellij",
+            "name": "IntelliJ IDEA",
+            "command": "open -a \"IntelliJ IDEA\""
+          }
+        ],
+        "defaultApp": "vscode"
+      }
+    }
+  ]
+}
+```
+
+| Option | Type | Description |
+|---|---|---|
+| `apps` | `string[]` | Sous-ensemble et ordre des apps intégrées : `vscode`, `xcode`, `android-studio`, `finder`, `iterm2`. Par défaut : toutes. |
+| `customApps` | `{ id, name, command }[]` | Apps supplémentaires lancées via une commande shell arbitraire. Si la commande contient `{dir}`, le placeholder est remplacé par le dossier (quoté) ; sinon le dossier est ajouté en dernier argument. |
+| `defaultApp` | `string` | App utilisée par la pill de titlebar avant toute ouverture (défaut : `vscode`). |
+
+## Utilisation
+
+### App Desktop
+
+- **En-tête de session** — clique sur l'icône du launcher : choisis une app, le
+  dossier de la session courante (projet ou worktree) s'ouvre dedans.
+- **Menu projet** — ouvre le menu du projet/dossier dans l'en-tête de session
+  et utilise le sous-menu « Ouvrir dans… ».
+- **Palette de commandes** — `⌘K` / `⌘P`, puis « Ouvrir le dossier dans … ».
+  Chaque app a sa commande ; le sélecteur est lié à `⌘⇧O` par défaut et tous
+  les raccourcis se changent dans *Settings > Shortcuts*.
+- **Pill de titlebar** — un clic rouvre le dossier dans la dernière app
+  utilisée.
+
+### TUI
+
+- `leader+o` — choisis une app dans la liste (les apps non installées sont
+  marquées).
+- Commandes palette : « Open directory in VS Code », « Open directory in
+  Xcode », …
+- Commandes slash : `/open-in`, `/open-in-vscode`, `/open-in-xcode`,
+  `/open-in-android-studio`, `/open-in-finder`, `/open-in-iterm2`
+  (alias : `/ouvrir-dans`).
+
+## Dépannage
+
+- L'API GUI des plugins est encore **expérimentale** en amont. Si une nouvelle
+  version d'OpenCode casse l'UI Desktop, regarde si ce dépôt a une mise à jour,
+  puis recharge via *Settings > Extensions > Plugins > Reload*.
+- Le plugin est chargé par le server : `opencode api get
+  "/api/plugin?directory=<projet>"` doit lister `projet-launcher` avec les
+  features `server`, `tui` et `gui`. Les logs sont dans
+  `~/.local/share/opencode/log/opencode.log`.
+- Une app reste grisée alors qu'elle est installée ? La détection regarde
+  `/Applications/<Nom>.app` et `~/Applications/<Nom>.app`. Pour les autres
+  emplacements, déclare-la en `customApp`.
+
+## Développement
+
+```sh
+npm install
+npx vite build        # build le bundle GUI (dist/gui-experimental.cjs)
+npx vite build --watch
+npx tsc --noEmit      # typecheck
+```
+
+Pointe la config globale vers ton checkout pour développer sur ta machine :
+
+```jsonc
+{ "plugins": ["/chemin/absolu/vers/opencode-projet-launcher"] }
+```
+
+Chaque `vite build` recharge la partie GUI dans les fenêtres ouvertes ; un
+changement de config (ou `opencode service restart`) recharge les parties
+server et TUI.
+
+## Publication d'une release
+
+`dist/` est commité volontairement : les installations depuis GitHub reçoivent
+le bundle GUI pré-buildé. Pour couper une release :
+
+```sh
+npm version <patch|minor|major>
+git push --follow-tags
+gh release create v<version> --title "v<version>" --generate-notes
+```
+
+## Licence
+
+[MIT](LICENSE)
