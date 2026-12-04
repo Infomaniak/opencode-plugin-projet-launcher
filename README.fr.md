@@ -87,6 +87,10 @@ Configure le plugin dans l'entrée `plugins` de `opencode.json(c)` :
 | `customApps` | `{ id, name, command }[]` | Apps supplémentaires lancées via une commande shell arbitraire. Si la commande contient `{dir}`, le placeholder est remplacé par le dossier (quoté) ; sinon le dossier est ajouté en dernier argument. |
 | `defaultApp` | `string` | App utilisée par la pill de titlebar avant toute ouverture (défaut : `vscode`). |
 
+Les commandes custom passent par `/bin/zsh -c`. Un lancement encore en cours
+après 10 secondes compte comme réussi ; sa sortie ou erreur ultérieure n'est
+pas remontée.
+
 ## Utilisation
 
 ### App Desktop

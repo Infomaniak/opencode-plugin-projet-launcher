@@ -85,6 +85,9 @@ Configure the plugin in the `plugins` entry of `opencode.json(c)`:
 | `customApps` | `{ id, name, command }[]` | Extra apps opened through an arbitrary shell command. If the command contains `{dir}`, the placeholder is replaced by the (shell-quoted) directory; otherwise the directory is appended as the last argument. |
 | `defaultApp` | `string` | App id used by the titlebar pill before you opened anything (default: `vscode`). |
 
+Custom commands run through `/bin/zsh -c`. A launch that is still running
+after 10 seconds counts as opened; later output or failure is not reported.
+
 ## Usage
 
 ### Desktop app
